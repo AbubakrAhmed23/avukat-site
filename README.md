@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Av. Ahmet Kadir Çiftçi — Hukuk Bürosu Web Sitesi
 
-## Getting Started
+Next.js 16 (App Router) + TypeScript + Tailwind v4 ile geliştirilmiş, **TBB Reklam Yasağı Yönetmeliği'ne uygun** avukat tanıtım sitesi.
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # üretim derlemesi (tüm sayfalar statik)
+npm start        # üretim sunucusu
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mimari
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **İçerik tek yerden yönetilir:** `src/lib/site.ts` (iletişim/kimlik) ve `src/lib/content.ts` (çalışma alanları, SSS, süreç).
+- **Blog:** `content/blog/*.md` (frontmatter + markdown). Yeni makale = yeni `.md` dosyası.
+- **i18n hazır:** metinler merkezi; Arapça/İngilizce sonradan eklenebilir.
+- **SEO:** her sayfada metadata + JSON-LD (`Attorney`, `FAQPage`, `BreadcrumbList`, `Article`), `sitemap.xml`, `robots.txt`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚠️ Yayın öncesi DOLDURULACAK placeholder'lar
 
-## Learn More
+`src/lib/site.ts` içinde `TODO` ile işaretli alanlar — gerçek bilgilerle değiştirin:
 
-To learn more about Next.js, take a look at the following resources:
+- `barRegistrationNo` — baro sicil numarası
+- `startedPracticeYear` — mesleğe başlama yılı (deneyim otomatik hesaplanır)
+- `phoneDisplay` / `phoneE164` — telefon
+- `whatsappE164` — WhatsApp numarası (başında `+` yok)
+- `email` — e-posta
+- `addressLine` / `addressDistrictCity` / `mapEmbedQuery` — adres ve harita
+- `domain` — **branş İÇERMEYEN, ad-soyad bazlı** alan adı (örn. `ahmetkadirciftci.av.tr`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ayrıca: Hero ve künyedeki **"AÇ" baş harf placeholder'ı** yerine profesyonel fotoğraf eklenecek; `src/components/home/Hero.tsx` ve `Header/Footer` içindeki portre/logo alanı.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## İletişim formu (e-posta)
 
-## Deploy on Vercel
+Form, `RESEND_API_KEY` ortam değişkeni tanımlıysa Resend ile e-posta gönderir; tanımlı değilse talep kabul edilir (kullanıcı telefon/WhatsApp ile de ulaşabilir). `.env.local`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+RESEND_API_KEY=re_xxx
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Mevzuat uyumu (değiştirmeden önce oku)
+
+Bu site bilinçli olarak şunları **İÇERMEZ**: müşteri yorumu, "başarı hikayeleri", dava istatistiği, "uzman/en iyi/lider" ifadeleri, ilçe-keyword sayfaları, fiyat/kampanya. İçerik eklerken bu kurallara uyun. Yayın öncesi metinleri kayıtlı baroya teyit ettirmeniz önerilir.
+
+## Yayınlama
+
+Vercel önerilir (ücretsiz, otomatik HTTPS). Repo bağlanır, `RESEND_API_KEY` eklenir, deploy edilir.
+```bash
+npx vercel
+```
